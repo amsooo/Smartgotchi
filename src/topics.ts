@@ -79,3 +79,42 @@ export const TOPICS: Record<"egg" | "small" | "big", TopicSet> = {
     ],
   },
 };
+
+// =====================================================================
+//  TEMATY, KTÓRE ZWIERZAK MOŻE SAM PORUSZYĆ
+//  Przy każdej wiadomości losujemy 2 i podsuwamy je AI jako inspirację,
+//  żeby rozmowa nie kręciła się wokół jednego tematu (np. pogody).
+// =====================================================================
+
+export const PET_TOPICS: Record<"small" | "big", string[]> = {
+  // Maluch i dziecko
+  small: [
+    "ulubione jedzenie",
+    "zwierzątka",
+    "kolory i kształty",
+    "co ci się śniło",
+    "zabawy i zgadywanki",
+    "co użytkownik dziś robił",
+    "dźwięki i odgłosy",
+    "liczenie i literki",
+    "co jest za oknem",
+  ],
+  // Od nastolatka wzwyż
+  big: [
+    "sny",
+    "muzyka, której słucha użytkownik",
+    "plany na weekend",
+    "dzieciństwo użytkownika",
+    "„co by było, gdyby…”",
+    "zagadka albo mini-quiz",
+    "twoje przygody na pikselowym ekraniku",
+    "bliscy ludzie użytkownika",
+    "praca albo nauka użytkownika",
+    "film, serial albo książka",
+    "podróże i wymarzone miejsca",
+    "hobby i pasje",
+    "jedzenie i gotowanie",
+    "drobne radości dnia",
+    "coś, czego użytkownik chciałby się nauczyć",
+  ],
+};

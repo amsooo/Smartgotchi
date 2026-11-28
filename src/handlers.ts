@@ -300,6 +300,7 @@ async function handleChat(env: Env, user: User, text: string): Promise<void> {
     return;
   }
 
+  const previousUserMsgAt = user.last_user_msg_at; // zapamiętujemy, zanim nadpiszemy
   await bumpActivity(env, chatId, "messages");
   await addMessage(env, chatId, "user", text.slice(0, LIMITS.maxUserMessageChars));
   user.mood = clamp(user.mood + NEEDS.chatMood, 0, 5);
@@ -315,7 +316,7 @@ async function handleChat(env: Env, user: User, text: string): Promise<void> {
   }
 
   await sendTyping(env, chatId);
-  const reply = await petReply(env, user);
+  const reply = await petReply(env, user, { userText: text, previousUserMsgAt });
   await sendMessage(env, chatId, reply ?? aiErrorText(user), PET_KEYBOARD);
 }
 

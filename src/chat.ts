@@ -12,7 +12,7 @@ import {
 } from "./db";
 import { askGemini, GeminiError, type GeminiTurn } from "./gemini";
 import { applyDecay, clamp, needsFields } from "./pet";
-import { buildSystemPrompt } from "./persona";
+import { buildSystemPrompt, type PromptContext } from "./persona";
 import { addDays, warsawTime } from "./time";
 import type { ChatMessage, Env, Traits, User } from "./types";
 
@@ -32,9 +32,9 @@ function describeError(e: unknown): string {
  * Wiadomość użytkownika musi już być zapisana w bazie (trafia do historii).
  * Zwraca null, gdy AI zawiodło (błąd jest zapisany w logu).
  */
-export async function petReply(env: Env, user: User): Promise<string | null> {
+export async function petReply(env: Env, user: User, ctx: PromptContext): Promise<string | null> {
   try {
-    const system = await buildSystemPrompt(env, user);
+    const system = await buildSystemPrompt(env, user, ctx);
     const history = await recentMessages(env, user.chat_id, LIMITS.historyMessages);
     const reply = await askGemini(env, system, toTurns(history));
     await addMessage(env, user.chat_id, "pet", reply);
@@ -48,7 +48,7 @@ export async function petReply(env: Env, user: User): Promise<string | null> {
 /** Poranne zagadanie (tylko dla aktywnych użytkowników po wykluciu). Zwraca tekst albo null. */
 export async function morningGreeting(env: Env, user: User): Promise<string | null> {
   try {
-    const system = await buildSystemPrompt(env, user);
+    const system = await buildSystemPrompt(env, user, { morning: true, previousUserMsgAt: user.last_user_msg_at });
     const history = await recentMessages(env, user.chat_id, LIMITS.historyMessages);
     const turns = toTurns(history);
     turns.push({

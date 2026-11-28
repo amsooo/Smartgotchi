@@ -142,7 +142,7 @@ Wszystko edytujesz na GitHubie: otwórz plik → ✏️ → zmień → **Commit 
 | Co | Plik |
 |---|---|
 | Osobowość, styl mówienia | `persona.md` |
-| Pomysły na rozmowę (przycisk „💡 O czym pogadać?”) | `src/topics.ts` |
+| Pomysły na rozmowę (przycisk „💡 O czym pogadać?”) i tematy, które zwierzak sam porusza | `src/topics.ts` |
 | Harmonogram etapów, limity, tempo potrzeb, godziny zadań | `src/config.ts` |
 | Model Gemini | `wrangler.toml` → `GEMINI_MODEL` |
 | Kod zaproszenia | panel Cloudflare → Settings → Variables and Secrets → `INVITE_CODE` |
@@ -197,6 +197,7 @@ Kilka ważnych zasad:
 - **Poranek (8:30–10:00).** Każdy tester ma inną, losową godzinę, stałą w danym dniu. Zagadanie dostają tylko osoby aktywne w ostatnich 3 dniach i tylko wtedy, gdy jeszcze tego dnia nie pisały. Kto milczy od 3 dni, dostaje jedno „tęsknię”, a potem cisza aż do jego powrotu.
 - **Noc (3:00–6:00).** Streszczenie robione jest w paczkach po 8 osób, żeby nie przekroczyć limitów darmowych planów. Jeśli Gemini zawiedzie, następnej nocy bot streści dwa dni naraz.
 - **Ewolucja.** Bot sprawdza ją przy każdej wiadomości i co 5 minut w dzień (8:00–22:00). Komunikat o ewolucji nie przyjdzie więc w środku nocy.
+- **Różnorodność rozmów.** Pogoda trafia do AI tylko rano, przy pierwszej rozmowie danego dnia albo gdy użytkownik sam o niej wspomni. Zwierzak wie, ile czasu minęło od poprzedniej wiadomości, a przy każdej odpowiedzi dostaje 2 losowe tematy z `src/topics.ts` jako inspirację.
 - **Jajko i przyciski nie zużywają Gemini.** Odpowiadają gotowymi tekstami i nie liczą się do limitu 15 wiadomości.
 - **Potrzeby** spadają z czasem: sytość o 1 pkt co 4 h, nastrój co 5 h, energia co 6 h. Każda rozmowa poprawia nastrój. Zwierzak nigdy nie umiera.
 - **Sylwetka.** Ok. 3 karmienia dziennie utrzymują sylwetkę „w sam raz”. Częściej daje „pączka”, rzadziej „chudzinkę”.
